@@ -1,0 +1,7 @@
+numpy
+rasterio
+pyproj
+cartopy
+matplotlib
+PyQt6
+pyvista
