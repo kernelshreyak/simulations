@@ -23,6 +23,8 @@ The repository is organized by topic rather than framework:
 | `molecular_simulation/` | Chemistry-oriented data and visualization experiments |
 | `discrete_event/` | Queueing and event-driven systems such as refueling simulations |
 | `cellular_automata/` | Cellular automata and social simulation experiments |
+| `crowd_simulation/` | Real-time GPU pedestrian crowd simulator (CuPy/CUDA) with evacuation and counterflow scenarios |
+| `geoid_visualization/` | Interactive 2D and 3D views of the Earth's EGM96 geoid, with an explainer |
 | `math_visualizations/` | Mathematical visualizations and projection-related code |
 | `web_simulations/` | Browser-based interactive simulations such as particle systems and fractal trees |
 | `robot_world/` | A Pygame-based agent world where an LLM parses commands into movement, inventory, and object actions |
@@ -54,6 +56,8 @@ If you are new to the repository, these are good first projects to open:
 - `physics_simulation/mujoco/box_rain.py` for physics simulation with MuJoCo
 - `market_simulation/marketsim.py` for a simple economic system model
 - `cellular_automata/game.py` for classic rule-based emergent behavior
+- `crowd_simulation/` for large-scale crowd dynamics on an NVIDIA GPU
+- `geoid_visualization/` for exploring real geodetic data on rotatable maps and globes
 - `robot_world/robot-llm.py` for an LLM-driven command parser tied to a sprite-based world
 
 ## Setup
@@ -91,6 +95,10 @@ For the CUDA teaching simulator:
 ```bash
 uv run --with pygame python -m gpu_simulator
 ```
+
+The crowd and geoid simulations have their own requirements. Set them up as
+described in [crowd_simulation/README.md](crowd_simulation/README.md) (needs an
+NVIDIA GPU) and [geoid_visualization/README.md](geoid_visualization/README.md).
 
 For Modelica examples, open the `.mo` files in a Modelica environment and simulate the desired model:
 

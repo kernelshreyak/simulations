@@ -1,0 +1,8 @@
+# Use a Python version supported by CuPy's current CUDA wheel (normally 3.11 or 3.12).
+numpy>=1.26
+# [ctk] bundles CUDA headers/NVRTC needed to compile RawKernel on driver-only hosts.
+cupy-cuda12x[ctk]>=13.0
+moderngl>=5.10
+glfw>=2.7
+imgui[glfw]>=2.0
+PyOpenGL>=3.1.7
