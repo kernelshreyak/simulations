@@ -31,10 +31,12 @@ The repository is organized by topic rather than framework:
 | `market_simulation/` | Market dynamics, repayment models, and agent-based market experiments |
 | `monte_carlo/` | Stochastic simulations, including a wealth/lifetime outcome model |
 | `modelica_models/` | Modelica-based mechanical simulations, including pendulum and multi-link robot examples |
+| `pathsim_simulation/` | PathSim experiments for a nonlinear diode circuit and switched bouncing ball |
 | `network_simulation/` | Network behavior and adaptation experiments |
 | `gpu_simulator/` | A visual CUDA teaching simulator that shows CTA scheduling, SM residency, warps, lanes, and memory spaces |
 | `particle_simulation/` | Particle systems, including a GPU/OpenGL-oriented subproject |
 | `physics_simulation/` | General mechanics and MuJoCo-based simulations |
+| `python_physics/` | 2013–2016 Classic VPython originals and a modern Taichi/PyVista electron gas port |
 | `probability_experiments/` | Probability and distribution-focused scripts in MATLAB/Octave style |
 | `numerical_computation/` | Numerical and visualization experiments |
 | `transport_simulation/` | Transport and multi-agent movement simulations |
