@@ -4,21 +4,37 @@ The original Classic VPython file remains in `old_era_2013_2016/electron gas.py`
 
 ## Set up with uv
 
-From this directory:
+The repository shares one virtual environment in its root folder. From the repository root:
 
 ```bash
-uv venv --python 3.12
-uv pip install --python .venv/bin/python -r ../requirements.txt
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
 ```
+
+Use Python 3.12: Taichi has no wheels for Python 3.14.
 
 ## Run
 
+From the repository root:
+
 ```bash
-uv run --active python electron_gas.py --backend auto --view
+.venv/bin/python python_physics/electron_gas.py --view
 ```
 
-Use `--backend cpu --threads 8` for an explicit CPU run. `auto` tries CUDA, then Vulkan, then CPU. On an NVIDIA system with a working driver, Taichi can use CUDA; the CPU fallback keeps the same program usable on a laptop. `--electrons`, `--steps`, `--stride`, and `--output` control size and trajectory output. GPU availability depends on the installed system driver and Taichi's supported runtime.
+To change the setup, edit the `SETTINGS` block at the top of `electron_gas.py`. The options below override it for one run.
 
-## Port behavior
+Each electron leaves a fading trail. Press Space to pause, and drag to rotate.
 
-The original advances the nucleus inside the electron loop; the modern port keeps the nucleus fixed. Electron integration follows the original momentum-then-position update. Only electron-to-nucleus forces are modeled; electrons do not interact with each other. GPU/CPU parallelism applies across independent electron updates.
+- `--trail N` sets the trail length in saved frames; `--trail 0` keeps the full path on screen.
+- `--speed N` sets the initial speed; `--speed 0` starts the electrons at rest, as in the original.
+- `--backend cpu --threads 8` forces a CPU run. `auto` tries CUDA, then Vulkan, then CPU.
+- `--electrons`, `--steps`, `--stride`, and `--output` control size and trajectory output.
+
+## Physics
+
+- The nucleus is fixed. (The original advances it inside the electron loop.)
+- Electrons are attracted to the nucleus and repel each other.
+- All electrons start in a box to the left of the nucleus, moving right (+x) at the same speed. The nucleus bends their paths; slower electrons stay bound and faster ones fly past.
+- Charges are uniformly charged balls: the force is exact Coulomb outside the radius and stays finite inside it.
+- Motion uses velocity Verlet. Each `--dt` is split into smaller steps during close passes. The program prints the largest total-energy error as an accuracy check.
+- Runs are chaotic after close passes, so individual late-time paths are not predictable even though energy stays nearly conserved.

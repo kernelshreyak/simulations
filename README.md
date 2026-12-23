@@ -67,9 +67,9 @@ If you are new to the repository, these are good first projects to open:
 The repository is mainly Python-based, with some JavaScript, C/C++, notebook, and MATLAB-style files. A single environment will not perfectly cover every folder, but this is a practical starting point for the Python projects:
 
 ```bash
-python3 -m venv .venv
+uv venv --python 3.12 .venv   # Taichi has no wheels for Python 3.14 yet
 source .venv/bin/activate
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 Notes:
